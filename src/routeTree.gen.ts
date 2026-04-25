@@ -9,8 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WhyUsRouteImport } from './routes/why-us'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as MachineriesRouteImport } from './routes/machineries'
+import { Route as ChocolateRouteImport } from './routes/chocolate'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const WhyUsRoute = WhyUsRouteImport.update({
+  id: '/why-us',
+  path: '/why-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MachineriesRoute = MachineriesRouteImport.update({
+  id: '/machineries',
+  path: '/machineries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChocolateRoute = ChocolateRouteImport.update({
+  id: '/chocolate',
+  path: '/chocolate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +49,102 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/chocolate': typeof ChocolateRoute
+  '/machineries': typeof MachineriesRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/why-us': typeof WhyUsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/chocolate': typeof ChocolateRoute
+  '/machineries': typeof MachineriesRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/why-us': typeof WhyUsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/chocolate': typeof ChocolateRoute
+  '/machineries': typeof MachineriesRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/why-us': typeof WhyUsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/chocolate'
+    | '/machineries'
+    | '/testimonials'
+    | '/why-us'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/chocolate'
+    | '/machineries'
+    | '/testimonials'
+    | '/why-us'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/chocolate'
+    | '/machineries'
+    | '/testimonials'
+    | '/why-us'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ChocolateRoute: typeof ChocolateRoute
+  MachineriesRoute: typeof MachineriesRoute
+  TestimonialsRoute: typeof TestimonialsRoute
+  WhyUsRoute: typeof WhyUsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/why-us': {
+      id: '/why-us'
+      path: '/why-us'
+      fullPath: '/why-us'
+      preLoaderRoute: typeof WhyUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/machineries': {
+      id: '/machineries'
+      path: '/machineries'
+      fullPath: '/machineries'
+      preLoaderRoute: typeof MachineriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chocolate': {
+      id: '/chocolate'
+      path: '/chocolate'
+      fullPath: '/chocolate'
+      preLoaderRoute: typeof ChocolateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +157,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ChocolateRoute: ChocolateRoute,
+  MachineriesRoute: MachineriesRoute,
+  TestimonialsRoute: TestimonialsRoute,
+  WhyUsRoute: WhyUsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
