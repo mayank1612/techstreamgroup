@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useState } from "react";
+import logoMachineries from "@/assets/logo-machineries.jpeg";
 
 export function Footer() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
