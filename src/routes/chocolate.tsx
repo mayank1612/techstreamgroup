@@ -30,16 +30,16 @@ const features = [
 function ChocolatePage() {
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden bg-[oklch(0.97_0.02_75)]">
-        <div className="absolute inset-0 bg-grid opacity-30" />
+      <section className="gradient-navy relative overflow-hidden text-primary-foreground">
+        <div className="absolute inset-0 bg-grid opacity-15" />
         <div className="container relative mx-auto px-4 py-24 md:px-6 md:py-32">
-          <div className="text-sm font-semibold uppercase tracking-wider text-[oklch(0.45_0.09_50)]">
+          <div className="text-sm font-semibold uppercase tracking-wider text-accent">
             A Techstream Group Company
           </div>
-          <h1 className="mt-3 max-w-3xl font-display text-5xl font-bold text-foreground md:text-6xl">
-            Techstream <span className="text-[oklch(0.45_0.09_50)]">Chocolate Solutions</span>
+          <h1 className="mt-3 max-w-3xl font-display text-5xl font-bold md:text-6xl">
+            Techstream <span className="text-accent">Chocolate Solutions</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-xl text-muted-foreground">
+          <p className="mt-5 max-w-2xl text-xl text-primary-foreground/80">
             From Bean to Bar — Precision at Every Stage.
           </p>
         </div>
