@@ -55,45 +55,8 @@ const previewTestimonials = [
 function HomePage() {
   return (
     <SiteLayout>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-40" />
-        <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-accent/20 blur-3xl" />
-        <div className="container relative mx-auto px-4 py-24 md:px-6 md:py-32 lg:py-40">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              The Techstream Group of Companies
-            </div>
-            <h1 className="mt-6 text-balance font-display text-5xl font-bold leading-[1.05] text-foreground md:text-6xl lg:text-7xl">
-              Engineering Excellence <span className="text-accent">Across Industries</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-              Techstream Group delivers world-class solutions in chocolate processing and industrial
-              machinery — engineered in India, trusted globally.
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/chocolate"
-                className="group inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-              >
-                Explore Chocolate Solutions
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                to="/machineries"
-                className="group inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
-              >
-                Explore Machineries
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Subsidiaries */}
-      <section className="container mx-auto px-4 py-20 md:px-6">
+      <section className="container mx-auto px-4 pt-16 pb-20 md:px-6 md:pt-24">
         <div className="mb-12 max-w-2xl">
           <div className="text-sm font-semibold uppercase tracking-wider text-accent">Our Companies</div>
           <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
