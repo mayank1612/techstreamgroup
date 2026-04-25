@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import logoMachineries from "@/assets/logo-machineries.jpeg";
-import logoChocolate from "@/assets/logo-chocolate.jpg";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -14,7 +13,6 @@ const navLinks = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [companiesOpen, setCompaniesOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -55,42 +53,6 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
-          <div
-            className="relative"
-            onMouseEnter={() => setCompaniesOpen(true)}
-            onMouseLeave={() => setCompaniesOpen(false)}
-          >
-            <button className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              Our Companies
-              <ChevronDown className="h-4 w-4" />
-            </button>
-            {companiesOpen && (
-              <div className="absolute right-0 top-full w-72 pt-2">
-                <div className="overflow-hidden rounded-lg border border-border bg-card shadow-xl animate-fade-in">
-                  <Link
-                    to="/chocolate"
-                    className="flex items-center gap-3 border-b border-border px-4 py-3 transition-colors hover:bg-muted"
-                  >
-                    <img src={logoChocolate} alt="" className="h-10 w-10 shrink-0 object-contain" />
-                    <div>
-                      <div className="font-semibold text-foreground">Techstream Chocolate Solutions</div>
-                      <div className="text-xs text-muted-foreground">Chocolate processing equipment</div>
-                    </div>
-                  </Link>
-                  <Link
-                    to="/machineries"
-                    className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted"
-                  >
-                    <img src={logoMachineries} alt="" className="h-10 w-10 shrink-0 object-contain" />
-                    <div>
-                      <div className="font-semibold text-foreground">Techstream Machineries</div>
-                      <div className="text-xs text-muted-foreground">Heavy industrial machinery</div>
-                    </div>
-                  </Link>
-                </div>
-              </div>
-            )}
-          </div>
           <a
             href="#contact"
             className="ml-2 inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
@@ -121,25 +83,6 @@ export function Navbar() {
                 {l.label}
               </Link>
             ))}
-            <div className="mt-2 border-t border-border pt-2">
-              <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Our Companies
-              </div>
-              <Link
-                to="/chocolate"
-                onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-2 text-sm text-foreground hover:bg-muted"
-              >
-                Techstream Chocolate Solutions
-              </Link>
-              <Link
-                to="/machineries"
-                onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-2 text-sm text-foreground hover:bg-muted"
-              >
-                Techstream Machineries
-              </Link>
-            </div>
           </div>
         </div>
       )}
