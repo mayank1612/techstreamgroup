@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useState } from "react";
+import logoMachineries from "@/assets/logo-machineries.jpeg";
 
 export function Footer() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -11,8 +12,15 @@ export function Footer() {
       <div className="container mx-auto px-4 py-16 md:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="font-display text-xl font-bold">
-              Techstream<span className="text-accent"> Group</span>
+            <div className="flex items-center gap-3">
+              <img
+                src={logoMachineries}
+                alt="Techstream Group"
+                className="h-12 w-auto rounded-md bg-white/95 p-1 object-contain"
+              />
+              <div className="font-display text-xl font-bold">
+                Techstream<span className="text-accent"> Group</span>
+              </div>
             </div>
             <p className="mt-3 text-sm text-primary-foreground/70">
               Engineering excellence across chocolate processing and heavy industrial machinery.

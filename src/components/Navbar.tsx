@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, ChevronDown } from "lucide-react";
+import logoMachineries from "@/assets/logo-machineries.jpeg";
+import logoChocolate from "@/assets/logo-chocolate.jpg";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -30,8 +32,13 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <Link to="/" className="group flex items-center gap-2">
-          <span className="font-display text-lg font-bold tracking-tight text-foreground">
+        <Link to="/" className="group flex items-center gap-3">
+          <img
+            src={logoMachineries}
+            alt="Techstream Group"
+            className="h-10 w-auto object-contain"
+          />
+          <span className="hidden font-display text-lg font-bold tracking-tight text-foreground sm:inline">
             Techstream<span className="text-accent"> Group</span>
           </span>
         </Link>
@@ -62,17 +69,23 @@ export function Navbar() {
                 <div className="overflow-hidden rounded-lg border border-border bg-card shadow-xl animate-fade-in">
                   <Link
                     to="/chocolate"
-                    className="block border-b border-border px-4 py-3 transition-colors hover:bg-muted"
+                    className="flex items-center gap-3 border-b border-border px-4 py-3 transition-colors hover:bg-muted"
                   >
-                    <div className="font-semibold text-foreground">Techstream Chocolate Solutions</div>
-                    <div className="text-xs text-muted-foreground">Chocolate processing equipment</div>
+                    <img src={logoChocolate} alt="" className="h-10 w-10 shrink-0 object-contain" />
+                    <div>
+                      <div className="font-semibold text-foreground">Techstream Chocolate Solutions</div>
+                      <div className="text-xs text-muted-foreground">Chocolate processing equipment</div>
+                    </div>
                   </Link>
                   <Link
                     to="/machineries"
-                    className="block px-4 py-3 transition-colors hover:bg-muted"
+                    className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted"
                   >
-                    <div className="font-semibold text-foreground">Techstream Machineries</div>
-                    <div className="text-xs text-muted-foreground">Heavy industrial machinery</div>
+                    <img src={logoMachineries} alt="" className="h-10 w-10 shrink-0 object-contain" />
+                    <div>
+                      <div className="font-semibold text-foreground">Techstream Machineries</div>
+                      <div className="text-xs text-muted-foreground">Heavy industrial machinery</div>
+                    </div>
                   </Link>
                 </div>
               </div>

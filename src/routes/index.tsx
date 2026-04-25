@@ -103,9 +103,9 @@ function HomePage() {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Chocolate */}
           <div className="card-lift group relative overflow-hidden rounded-2xl border border-border bg-card p-8 md:p-10">
-            <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[oklch(0.78_0.14_75)]/15 blur-3xl" />
+            <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-accent/15 blur-3xl" />
             <div className="relative">
-              <div className="inline-flex items-center rounded-md bg-[color-mix(in_oklab,var(--gold)_18%,transparent)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[oklch(0.45_0.09_50)]">
+              <div className="inline-flex items-center rounded-md bg-accent/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
                 Chocolate Solutions
               </div>
               <h3 className="mt-4 font-display text-2xl font-bold text-foreground md:text-3xl">
