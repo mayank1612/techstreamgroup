@@ -157,5 +157,39 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .bg-grid {
+    background-image: linear-gradient(var(--color-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .gradient-navy {
+    background: linear-gradient(135deg, oklch(0.22 0.05 260), oklch(0.28 0.06 255));
+  }
+  .gradient-gold {
+    background: linear-gradient(135deg, oklch(0.82 0.14 80), oklch(0.7 0.15 60));
+  }
+  .gradient-steel {
+    background: linear-gradient(135deg, oklch(0.4 0.04 245), oklch(0.55 0.08 240));
+  }
+  .text-balance { text-wrap: balance; }
+  .card-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px color-mix(in oklab, var(--gold) 35%, transparent);
+    border-color: var(--gold);
   }
 }
