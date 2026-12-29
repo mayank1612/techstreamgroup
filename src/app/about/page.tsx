@@ -4,7 +4,7 @@ import { SiteLayout } from "@/components/SiteLayout";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Techstream Group is a holding company with two specialized engineering divisions, serving manufacturers in 30+ countries since 2003.",
+    "Techstream Group engineers chocolate processing equipment and industrial machinery, serving manufacturers in 30+ countries since 2003.",
   alternates: { canonical: "https://techstreamgroup.com/about" },
   openGraph: {
     title: "About Techstream Group",
@@ -34,13 +34,12 @@ export default function AboutPage() {
         <div className="max-w-3xl">
           <div className="text-sm font-semibold uppercase tracking-wider text-accent">About Us</div>
           <h1 className="mt-3 font-display text-5xl font-bold text-foreground md:text-6xl">
-            Two divisions. One engineering DNA.
+            One company. One engineering DNA.
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
             Techstream Group is a privately held engineering company headquartered in Ahmedabad, India.
-            We operate two specialized divisions — Techstream Chocolate Solutions and Techstream
-            Machineries — each focused on delivering precision-built equipment to manufacturers
-            worldwide.
+            We deliver precision-built chocolate processing equipment and industrial machinery to
+            manufacturers worldwide.
           </p>
         </div>
 

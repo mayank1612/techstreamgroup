@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Award, Factory, Globe2, Wrench, Star } from "lucide-react";
+import { HeroCarousel } from "@/components/HeroCarousel";
+import { ProductCard } from "@/components/ProductCard";
 import { SiteLayout } from "@/components/SiteLayout";
+import { chocolateProducts, machineryProducts } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "Engineering Excellence Across Industries",
@@ -14,6 +17,8 @@ export const metadata: Metadata = {
     url: "https://techstreamgroup.com",
   },
 };
+
+const featuredProducts = [...chocolateProducts.slice(0, 2), ...machineryProducts.slice(0, 2)];
 
 const stats = [
   { icon: Award, label: "20+ Years of Experience" },
@@ -49,59 +54,34 @@ const previewTestimonials = [
 export default function HomePage() {
   return (
     <SiteLayout>
-      {/* Subsidiaries */}
-      <section className="container mx-auto px-4 pt-16 pb-20 md:px-6 md:pt-24">
-        <div className="mb-12 max-w-2xl">
-          <div className="text-sm font-semibold uppercase tracking-wider text-accent">Our Companies</div>
-          <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
-            Two specialized divisions. One standard of excellence.
-          </h2>
+      <HeroCarousel />
+
+      {/* Introduction and featured products */}
+      <section className="container mx-auto px-4 py-20 md:px-6">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <div className="text-sm font-semibold uppercase tracking-wider text-accent">
+              Our Products
+            </div>
+            <h1 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
+              Techstream Group
+            </h1>
+            <p className="mt-3 text-muted-foreground">
+              We design and manufacture chocolate processing equipment and heavy industrial
+              machinery for manufacturers worldwide.
+            </p>
+          </div>
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            View All Products <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Chocolate */}
-          <div className="card-lift group relative overflow-hidden rounded-2xl border border-border bg-card p-8 md:p-10">
-            <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-accent/15 blur-3xl" />
-            <div className="relative">
-              <div className="inline-flex items-center rounded-md bg-accent/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
-                Chocolate Solutions
-              </div>
-              <h3 className="mt-4 font-display text-2xl font-bold text-foreground md:text-3xl">
-                Techstream Chocolate Solutions
-              </h3>
-              <p className="mt-3 text-muted-foreground">
-                Precision-engineered chocolate processing equipment for confectionery manufacturers
-                worldwide — from bean to bar.
-              </p>
-              <Link
-                href="/chocolate"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-accent"
-              >
-                View Details &amp; Catalogue <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-          {/* Machineries */}
-          <div className="card-lift group relative overflow-hidden rounded-2xl border border-border bg-card p-8 md:p-10">
-            <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[oklch(0.62_0.18_245)]/15 blur-3xl" />
-            <div className="relative">
-              <div className="inline-flex items-center rounded-md bg-[color-mix(in_oklab,var(--electric)_18%,transparent)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-electric">
-                Industrial Machinery
-              </div>
-              <h3 className="mt-4 font-display text-2xl font-bold text-foreground md:text-3xl">
-                Techstream Machineries
-              </h3>
-              <p className="mt-3 text-muted-foreground">
-                Heavy-duty industrial machinery built for performance, durability, and scale across
-                manufacturing, mining, and processing.
-              </p>
-              <Link
-                href="/machineries"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-electric"
-              >
-                View Details &amp; Catalogue <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredProducts.map((p) => (
+            <ProductCard key={p.name} product={p} />
+          ))}
         </div>
       </section>
 

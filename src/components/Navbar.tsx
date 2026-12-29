@@ -9,6 +9,7 @@ import logoMachineries from "@/assets/logo-machineries.jpeg";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/products", label: "Products" },
   { href: "/about", label: "About Us" },
   { href: "/why-us", label: "Why Choose Us" },
   { href: "/testimonials", label: "Testimonials" },

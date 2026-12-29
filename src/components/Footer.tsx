@@ -56,23 +56,23 @@ export function Footer() {
 
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-accent">
-              Our Companies
+              Our Products
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
                 <Link
-                  href="/chocolate"
+                  href="/products#chocolate-equipment"
                   className="text-primary-foreground/80 hover:text-accent"
                 >
-                  Techstream Chocolate Solutions
+                  Chocolate Equipment
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/machineries"
+                  href="/products#industrial-machinery"
                   className="text-primary-foreground/80 hover:text-accent"
                 >
-                  Techstream Machineries
+                  Industrial Machinery
                 </Link>
               </li>
             </ul>
@@ -86,6 +86,11 @@ export function Footer() {
               <li>
                 <Link href="/" className="text-primary-foreground/80 hover:text-accent">
                   Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/products" className="text-primary-foreground/80 hover:text-accent">
+                  Products
                 </Link>
               </li>
               <li>
